@@ -17,3 +17,9 @@ enum class TipoCafe(
     }
 }
 //saldo, cafes y tipos de datos(la mayoria)
+
+object Monedero {
+    var saldo = 0.0f
+    var entero = 0.0f
+
+}
