@@ -60,6 +60,7 @@ fun UI(model: MyViewModel) {
         EntradaDinero(valor = cantidad) { cantidad = it }
         Boton(model, valor = cantidad)
         Boton2(model, valor = cantidad)
+        Boton3(model, cafe = cafeSeleccionado)
     }
 }
 
@@ -71,7 +72,7 @@ fun ActualizaTexto(saldo: String?) {
 
 @Composable
 fun Boton(model: MyViewModel, valor: String) {
-    Button(onClick = { model.addDinero2(recibido = valor) }) {
+    Button(onClick = { model.addDinero(recibido = valor) }) {
         Text(text = "Añade un numero")
     }
 }
@@ -80,6 +81,19 @@ fun Boton(model: MyViewModel, valor: String) {
 fun Boton2(model: MyViewModel, valor: String) {
     Button(onClick = { model.deleteDinero(recibido = valor) }) {
         Text(text = "Quitar dinero")
+    }
+}
+
+@Composable
+fun Boton3(model: MyViewModel, cafe: TipoCafe?) {
+    Button(
+        onClick = {
+            if (cafe != null) {
+                model.comprarCafe(cafe)
+            }
+        }
+    ) {
+        Text(text = "Comprar café")
     }
 }
 
